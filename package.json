@@ -1,0 +1,79 @@
+{
+  "name": "tinyq-ts",
+  "version": "0.1.0",
+  "description": "A minimal transaction engine for async apps, in TypeScript, with zero dependencies.",
+  "keywords": [
+    "transaction",
+    "queue",
+    "rollback",
+    "undo",
+    "interrupt",
+    "abort",
+    "async",
+    "promise"
+  ],
+  "license": "MIT",
+  "author": "Ryutsashi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ryutsashi/tinyq-ts.git"
+  },
+  "homepage": "https://github.com/Ryutsashi/tinyq-ts#readme",
+  "bugs": {
+    "url": "https://github.com/Ryutsashi/tinyq-ts/issues"
+  },
+  "type": "module",
+  "main": "./dist/tinyq.js",
+  "types": "./dist/tinyq.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/tinyq.d.ts",
+      "default": "./dist/tinyq.js"
+    },
+    "./eslint": {
+      "types": "./eslint/index.d.cts",
+      "default": "./eslint/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/tinyq.js",
+    "dist/tinyq.d.ts",
+    "eslint/index.cjs",
+    "eslint/index.d.cts",
+    "eslint/README.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm test && npm run test:dist",
+    "test": "npm run test:types && npm run test:unit && npm run test:lint-rule",
+    "test:types": "tsc -p tsconfig.json && tsc -p tsconfig.test.json",
+    "test:unit": "esbuild test/tinyq.test.ts --bundle --platform=node --format=esm --sourcemap=inline --tsconfig=tsconfig.test.json --outfile=out/test/tinyq.test.js --log-level=warning && node --test --test-timeout=10000 out/test/tinyq.test.js",
+    "test:dist": "npm run build && esbuild test/tinyq.test.ts --bundle --packages=external --platform=node --format=esm --outfile=out/dist/tinyq.test.js --log-level=warning && node --test --test-timeout=10000 out/dist/tinyq.test.js",
+    "test:lint-rule": "node --test --test-timeout=60000 eslint/no-nested-start.test.cjs"
+  },
+  "peerDependencies": {
+    "eslint": ">=9",
+    "typescript": ">=5"
+  },
+  "peerDependenciesMeta": {
+    "eslint": {
+      "optional": true
+    },
+    "typescript": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.3",
+    "esbuild": "0.27.3",
+    "eslint": "^10.16.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.74.0"
+  }
+}

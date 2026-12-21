@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "esModuleInterop": false,
+    "types": ["node"],
+    "paths": {
+      "tinyq-ts": ["./src/tinyq.ts"]
+    }
+  },
+  "include": ["test"]
+}

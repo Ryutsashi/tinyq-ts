@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Build and test output (root only: eslint/fixtures/dist is a test fixture)
+/dist/
+/out/
+*.tsbuildinfo
+
+# Logs
+npm-debug.log*
+
+# System files
+.DS_Store
+Thumbs.db
